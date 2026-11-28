@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from database.connection import get_db
 from models.user import User
-from secure import verify_password
+from security.secure import verify_password
 
 
 security = HTTPBasic()
