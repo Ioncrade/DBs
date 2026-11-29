@@ -1,0 +1,29 @@
+
+name: Backend CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Backend
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check Docker
+        run: docker --version
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t backend-ci:${{ github.sha }} \
+            .
+
+      - name: Build successful
+        run: echo "Backend Docker build passed!"
