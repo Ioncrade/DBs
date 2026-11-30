@@ -34,6 +34,7 @@ COPY --chown=app:app routes ./routes
 COPY --chown=app:app schemas ./schemas
 COPY --chown=app:app security ./security
 COPY --chown=app:app services ./services
+COPY --chown=app:app worker ./worker
 
 RUN python -m compileall -q \
     main.py \
@@ -43,7 +44,8 @@ RUN python -m compileall -q \
     routes \
     schemas \
     security \
-    services
+    services \
+    worker
 
 USER app
 
